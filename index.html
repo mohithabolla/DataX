@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataX | Visualize Smarter. Decide Faster.</title>
+    <meta name="description" content="DataX is a professional analytics platform for modern data visualization and insights.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <!-- Top Navigation -->
+        <header class="top-bar">
+            <div class="logo">
+                <span class="logo-icon">DX</span>
+                <div class="logo-text">
+                    <h1>DataX</h1>
+                    <p>Visualize Smarter. Decide Faster.</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <button id="theme-toggle" title="Toggle Theme"><i data-lucide="sun"></i></button>
+                <div class="divider"></div>
+                <button id="btn-upload-trigger" class="btn-primary"><i data-lucide="upload"></i> Upload Data</button>
+                <button id="btn-save" class="btn-secondary"><i data-lucide="save"></i> Save</button>
+                <button id="btn-export" class="btn-secondary"><i data-lucide="download"></i> Export</button>
+                <input type="file" id="file-upload" hidden accept=".csv,.json,.xlsx">
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <!-- Sidebar: Controls & Data -->
+            <aside class="sidebar">
+                <div class="sidebar-section" id="section-data">
+                    <div class="section-header">
+                        <h3><i data-lucide="database"></i> Data Source</h3>
+                        <span id="data-status" class="status-badge empty">No Data</span>
+                    </div>
+                    <div id="data-preview-container" class="empty-state">
+                        <p>Upload a dataset to begin</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="section-builder">
+                    <div class="section-header">
+                        <h3><i data-lucide="pie-chart"></i> Chart Builder</h3>
+                    </div>
+                    <div class="builder-controls">
+                        <div class="control-group">
+                            <label>Chart Type</label>
+                            <select id="chart-type">
+                                <option value="bar">Bar Chart</option>
+                                <option value="line">Line Chart</option>
+                                <option value="pie">Pie Chart</option>
+                                <option value="doughnut">Donut Chart</option>
+                                <option value="scatter">Scatter Plot</option>
+                                <option value="radar">Radar Chart</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>X-Axis (Category)</label>
+                            <select id="select-x-axis"></select>
+                        </div>
+                        <div class="control-group">
+                            <label>Y-Axis (Value)</label>
+                            <select id="select-y-axis"></select>
+                        </div>
+                        <div class="control-group">
+                            <label>Aggregation</label>
+                            <select id="select-agg">
+                                <option value="sum">Sum</option>
+                                <option value="avg">Average</option>
+                                <option value="count">Count</option>
+                                <option value="max">Maximum</option>
+                            </select>
+                        </div>
+                        <button id="btn-add-widget" class="btn-success w-100 mt-2">
+                            <i data-lucide="plus"></i> Add to Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section" id="section-ai">
+                    <div class="section-header">
+                        <h3><i data-lucide="sparkles"></i> DataX AI Insights</h3>
+                    </div>
+                    <div id="ai-insights-list" class="insights-container">
+                        <p class="placeholder-text">Waiting for data analysis...</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Dashboard Area -->
+            <section class="dashboard-container">
+                <div class="dashboard-toolbar">
+                    <div class="global-filters">
+                        <div class="filter-item">
+                            <i data-lucide="filter"></i>
+                            <select id="global-filter-col" class="filter-select">
+                                <option value="">Global Filter...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="dashboard-stats">
+                        <span id="widget-count">0 Widgets</span>
+                    </div>
+                </div>
+                
+                <div id="dashboard-canvas" class="dashboard-canvas">
+                    <!-- Widgets will be injected here -->
+                    <div id="canvas-placeholder" class="canvas-placeholder">
+                        <div class="placeholder-icon"><i data-lucide="layout"></i></div>
+                        <h2>Your Dashboard Canvas</h2>
+                        <p>Configure a chart on the left and click "Add to Dashboard" to start building your visualization.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <div id="modal-preview" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2>Data Preview</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-container" id="preview-table-wrapper"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
